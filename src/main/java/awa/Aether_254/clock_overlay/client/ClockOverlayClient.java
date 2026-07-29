@@ -34,6 +34,19 @@ public final class ClockOverlayClient {
             text = String.format(Locale.ROOT, "%d:%02d %s", hour % 12 == 0 ? 12 : hour % 12,
                 minute, hour < 12 ? "AM" : "PM");
         }
-        event.getGuiGraphics().drawString(minecraft.font, text, config.x, config.y, 0xFFFFFFFF, config.shadow);
+        if (config.showDayPhase)
+            text = phase(hour) + " " + text;
+        int x = (event.getGuiGraphics().guiWidth() - minecraft.font.width(text)) / 2 + config.xOffset;
+        event.getGuiGraphics().drawString(minecraft.font, text, x, config.y, 0xFFFFFFFF, config.shadow);
+    }
+
+    private static String phase(int hour) {
+        if (hour >= 5 && hour < 7)
+            return "日出";
+        if (hour >= 7 && hour < 18)
+            return "白天";
+        if (hour >= 18 && hour < 20)
+            return "日落";
+        return "夜晚";
     }
 }

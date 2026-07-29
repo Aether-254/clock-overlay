@@ -30,8 +30,11 @@ public final class ClockOverlayConfigScreen {
             .setSaveConsumer(value -> config.requireClock = value).build());
         category.addEntry(entries.startBooleanToggle(Component.literal("24-hour time"), config.twentyFourHour)
             .setDefaultValue(true).setSaveConsumer(value -> config.twentyFourHour = value).build());
-        category.addEntry(entries.startIntField(Component.literal("X"), config.x).setDefaultValue(8)
-            .setMin(0).setMax(10000).setSaveConsumer(value -> config.x = value).build());
+        category.addEntry(entries.startBooleanToggle(Component.literal("Show day phase"), config.showDayPhase)
+            .setDefaultValue(true).setSaveConsumer(value -> config.showDayPhase = value).build());
+        category.addEntry(entries.startIntField(Component.literal("Horizontal offset"), config.xOffset)
+            .setDefaultValue(0).setMin(-10000).setMax(10000)
+            .setSaveConsumer(value -> config.xOffset = value).build());
         category.addEntry(entries.startIntField(Component.literal("Y"), config.y).setDefaultValue(20)
             .setMin(0).setMax(10000).setSaveConsumer(value -> config.y = value).build());
         category.addEntry(entries.startBooleanToggle(Component.literal("Text shadow"), config.shadow)

@@ -32,7 +32,7 @@ public final class ClockOverlayConfig {
     }
 
     public static void save() {
-        data.x = Math.max(0, Math.min(10000, data.x));
+        data.xOffset = Math.max(-10000, Math.min(10000, data.xOffset));
         data.y = Math.max(0, Math.min(10000, data.y));
         try {
             Files.createDirectories(PATH.getParent());
@@ -45,7 +45,8 @@ public final class ClockOverlayConfig {
         public boolean enabled = true;
         public boolean requireClock = true;
         public boolean twentyFourHour = true;
-        public int x = 8;
+        public boolean showDayPhase = true;
+        public int xOffset = 0;
         public int y = 20;
         public boolean shadow = true;
     }
