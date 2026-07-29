@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "compass-overlay"
+rootProject.name = "clock-overlay"

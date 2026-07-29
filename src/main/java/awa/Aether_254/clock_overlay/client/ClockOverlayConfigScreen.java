@@ -1,6 +1,6 @@
-package awa.Aether_254.compass_overlay.client;
+package awa.Aether_254.clock_overlay.client;
 
-import awa.Aether_254.compass_overlay.CompassOverlayConfig;
+import awa.Aether_254.clock_overlay.ClockOverlayConfig;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -9,8 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-public final class CompassOverlayConfigScreen {
-    private CompassOverlayConfigScreen() {
+public final class ClockOverlayConfigScreen {
+    private ClockOverlayConfigScreen() {
     }
 
     public static void register(ModContainer container) {
@@ -18,23 +18,25 @@ public final class CompassOverlayConfigScreen {
     }
 
     private static Screen create(Screen parent) {
-        CompassOverlayConfig.Data config = CompassOverlayConfig.get();
+        ClockOverlayConfig.Data config = ClockOverlayConfig.get();
         ConfigBuilder builder = ConfigBuilder.create().setParentScreen(parent)
-            .setTitle(Component.literal("Compass Overlay"));
+            .setTitle(Component.literal("Clock Overlay"));
         ConfigCategory category = builder.getOrCreateCategory(Component.literal("Overlay"));
         ConfigEntryBuilder entries = builder.entryBuilder();
         category.addEntry(entries.startBooleanToggle(Component.literal("Enabled"), config.enabled)
             .setDefaultValue(true).setSaveConsumer(value -> config.enabled = value).build());
-        category.addEntry(entries.startBooleanToggle(Component.literal("Require compass in inventory"),
-                config.requireCompass).setDefaultValue(true)
-            .setSaveConsumer(value -> config.requireCompass = value).build());
+        category.addEntry(entries.startBooleanToggle(Component.literal("Require clock in inventory"),
+                config.requireClock).setDefaultValue(true)
+            .setSaveConsumer(value -> config.requireClock = value).build());
+        category.addEntry(entries.startBooleanToggle(Component.literal("24-hour time"), config.twentyFourHour)
+            .setDefaultValue(true).setSaveConsumer(value -> config.twentyFourHour = value).build());
         category.addEntry(entries.startIntField(Component.literal("X"), config.x).setDefaultValue(8)
             .setMin(0).setMax(10000).setSaveConsumer(value -> config.x = value).build());
-        category.addEntry(entries.startIntField(Component.literal("Y"), config.y).setDefaultValue(8)
+        category.addEntry(entries.startIntField(Component.literal("Y"), config.y).setDefaultValue(20)
             .setMin(0).setMax(10000).setSaveConsumer(value -> config.y = value).build());
         category.addEntry(entries.startBooleanToggle(Component.literal("Text shadow"), config.shadow)
             .setDefaultValue(true).setSaveConsumer(value -> config.shadow = value).build());
-        builder.setSavingRunnable(CompassOverlayConfig::save);
+        builder.setSavingRunnable(ClockOverlayConfig::save);
         return builder.build();
     }
 }

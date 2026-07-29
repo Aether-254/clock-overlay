@@ -1,4 +1,4 @@
-package awa.Aether_254.compass_overlay;
+package awa.Aether_254.clock_overlay;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,12 +7,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.neoforged.fml.loading.FMLPaths;
 
-public final class CompassOverlayConfig {
+public final class ClockOverlayConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("compass_overlay.json");
+    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("clock_overlay.json");
     private static Data data = new Data();
 
-    private CompassOverlayConfig() {
+    private ClockOverlayConfig() {
     }
 
     public static Data get() {
@@ -43,9 +43,10 @@ public final class CompassOverlayConfig {
 
     public static final class Data {
         public boolean enabled = true;
-        public boolean requireCompass = true;
+        public boolean requireClock = true;
+        public boolean twentyFourHour = true;
         public int x = 8;
-        public int y = 8;
+        public int y = 20;
         public boolean shadow = true;
     }
 }
