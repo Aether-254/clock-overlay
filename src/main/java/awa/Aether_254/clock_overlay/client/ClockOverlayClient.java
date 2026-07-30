@@ -3,24 +3,32 @@ package awa.Aether_254.clock_overlay.client;
 import awa.Aether_254.clock_overlay.ClockOverlayConfig;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 public final class ClockOverlayClient {
     private ClockOverlayClient() {
     }
 
-    public static void register() {
-        NeoForge.EVENT_BUS.addListener(ClockOverlayClient::render);
+    public static void register(IEventBus modBus) {
+        modBus.addListener(ClockOverlayClient::registerLayer);
     }
 
-    private static void render(RenderGuiEvent.Post event) {
+    private static void registerLayer(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath("clock_overlay", "overlay"),
+            ClockOverlayClient::render);
+    }
+
+    private static void render(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
         ClockOverlayConfig.Data config = ClockOverlayConfig.get();
         if (!config.enabled || minecraft.player == null || minecraft.level == null || minecraft.options.hideGui)
             return;
-        if (config.requireClock && !minecraft.player.getInventory().contains(Items.CLOCK.getDefaultInstance()))
+        if (config.requireClock && minecraft.player.getInventory().items.stream().noneMatch(stack -> stack.is(Items.CLOCK)))
             return;
 
         long dayTick = Math.floorMod(minecraft.level.getDayTime(), 24000L);
@@ -36,8 +44,8 @@ public final class ClockOverlayClient {
         }
         if (config.showDayPhase)
             text = phase(hour) + " " + text;
-        int x = (event.getGuiGraphics().guiWidth() - minecraft.font.width(text)) / 2 + config.xOffset;
-        event.getGuiGraphics().drawString(minecraft.font, text, x, config.y, 0xFFFFFFFF, config.shadow);
+        int x = (graphics.guiWidth() - minecraft.font.width(text)) / 2 + config.xOffset;
+        graphics.drawString(minecraft.font, text, x, config.y, 0xFFFFFFFF, config.shadow);
     }
 
     private static String phase(int hour) {
